@@ -870,7 +870,7 @@ class GeneralSettingsPanel(SettingsPanel):
 		# Translators: The label for a setting in general settings to allow NVDA to start after logging onto
 		# Windows (if checked, NVDA will start automatically after logging into Windows; if not, user must
 		# start NVDA by pressing the shortcut key (CTRL+Alt+N by default).
-		self.startAfterLogonCheckBox = wx.CheckBox(self, label=_("St&art NVDA after I sign in"))
+		self.startAfterLogonCheckBox = wx.CheckBox(self, label=_("Start NVDA after I si&gn in"))
 		self.startAfterLogonCheckBox.SetValue(config.getStartAfterLogon())
 		# A failed read appears unchecked; only an explicit user action should request a change.
 		self._hasStartAfterLogonChanged: bool = False
@@ -1804,7 +1804,7 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# speech settings panel.
-		reportNormalizedForCharacterNavigationText = _("Report '&Normalized' when navigating by character")
+		reportNormalizedForCharacterNavigationText = _("Report 'Normalized' when navigating b&y character")
 		self.reportNormalizedForCharacterNavigationCheckBox = settingsSizerHelper.addItem(
 			wx.CheckBox(self, label=reportNormalizedForCharacterNavigationText),
 		)
@@ -1854,7 +1854,7 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# voice settings panel.
-		sayCapForCapsText = _("Say &cap before capitals")
+		sayCapForCapsText = _("Say cap be&fore capitals")
 		self.sayCapForCapsCheckBox = settingsSizerHelper.addItem(
 			wx.CheckBox(self, label=sayCapForCapsText),
 		)
@@ -2101,7 +2101,7 @@ class KeyboardSettingsPanel(SettingsPanel):
 		self.bindHelpEvent("KeyboardSettingsModifiers", self.modifierList)
 
 		# Translators: This is the label for a combobox in the keyboard settings panel.
-		speakTypedCharsLabelText = _("Speak typed &characters:")
+		speakTypedCharsLabelText = _("Speak typed c&haracters:")
 		speakTypedCharsChoices = [mode.displayString for mode in TypingEcho]
 		self.speakTypedCharsList = sHelper.addLabeledControl(
 			speakTypedCharsLabelText,
@@ -2182,7 +2182,7 @@ class KeyboardSettingsPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# keyboard settings panel.
-		handleInjectedKeysText = _("Handle keys from other &applications")
+		handleInjectedKeysText = _("Handle keys from other a&pplications")
 		self.handleInjectedKeysCheckBox = sHelper.addItem(wx.CheckBox(self, label=handleInjectedKeysText))
 		self.bindHelpEvent("KeyboardSettingsHandleKeys", self.handleInjectedKeysCheckBox)
 		self.handleInjectedKeysCheckBox.SetValue(config.conf["keyboard"]["handleInjectedKeys"])
@@ -2302,7 +2302,7 @@ class MouseSettingsPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# mouse settings panel.
-		ignoreInjectedMouseInputText = _("Ignore mouse input from other &applications")
+		ignoreInjectedMouseInputText = _("Ignore mouse input from other app&lications")
 		self.ignoreInjectedMouseInputCheckBox = sHelper.addItem(
 			wx.CheckBox(self, label=ignoreInjectedMouseInputText),
 		)
@@ -2335,7 +2335,7 @@ class ReviewCursorPanel(SettingsPanel):
 		settingsSizer.Add(self.followFocusCheckBox, border=10, flag=wx.BOTTOM)
 		# Translators: This is the label for a checkbox in the
 		# review cursor settings panel.
-		self.followCaretCheckBox = wx.CheckBox(self, label=_("Follow System &Caret"))
+		self.followCaretCheckBox = wx.CheckBox(self, label=_("Follow System Ca&ret"))
 		self.bindHelpEvent("ReviewCursorFollowCaret", self.followCaretCheckBox)
 		self.followCaretCheckBox.SetValue(config.conf["reviewCursor"]["followCaret"])
 		settingsSizer.Add(self.followCaretCheckBox, border=10, flag=wx.BOTTOM)
@@ -2370,7 +2370,7 @@ class InputCompositionPanel(SettingsPanel):
 			wx.ID_ANY,
 			# Translators: This is the label for a checkbox in the
 			# Input composition settings panel.
-			label=_("Automatically report all available &candidates"),
+			label=_("Automatically report all available ca&ndidates"),
 		)
 		self.bindHelpEvent("InputCompositionReportAllCandidates", self.autoReportAllCandidatesCheckBox)
 		self.autoReportAllCandidatesCheckBox.SetValue(
@@ -2427,7 +2427,7 @@ class InputCompositionPanel(SettingsPanel):
 			wx.ID_ANY,
 			# Translators: This is the label for a checkbox in the
 			# Input composition settings panel.
-			label=_("Report changes to the &composition string"),
+			label=_("Report changes to the c&omposition string"),
 		)
 		self.bindHelpEvent(
 			"InputCompositionCompositionStringChanges",
@@ -2576,7 +2576,7 @@ class ObjectPresentationPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# object presentation settings panel.
-		dynamicContentText = _("Report dynamic &content changes")
+		dynamicContentText = _("Report d&ynamic content changes")
 		self.dynamicContentCheckBox = sHelper.addItem(wx.CheckBox(self, label=dynamicContentText))
 		self.bindHelpEvent(
 			"ObjectPresentationReportDynamicContent",
@@ -2586,7 +2586,7 @@ class ObjectPresentationPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# object presentation settings panel.
-		autoSuggestionsLabelText = _("Play a sound when &auto-suggestions appear")
+		autoSuggestionsLabelText = _("Play a sound when a&uto-suggestions appear")
 		self.autoSuggestionSoundsCheckBox = sHelper.addItem(wx.CheckBox(self, label=autoSuggestionsLabelText))
 		self.bindHelpEvent(
 			"ObjectPresentationSuggestionSounds",
@@ -2674,7 +2674,7 @@ class BrowseModePanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# browse mode settings panel.
-		layoutTablesText = _("Include l&ayout tables")
+		layoutTablesText = _("Include la&yout tables")
 		self.layoutTablesCheckBox = sHelper.addItem(wx.CheckBox(self, label=layoutTablesText))
 		self.bindHelpEvent("BrowseModeSettingsIncludeLayoutTables", self.layoutTablesCheckBox)
 		self.layoutTablesCheckBox.SetValue(config.conf["documentFormatting"]["includeLayoutTables"])
@@ -3342,7 +3342,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		colorsText = _("&Colors")
+		colorsText = _("Colo&rs")
 		self.colorCheckBox = fontGroup.addItem(wx.CheckBox(fontGroupBox, label=colorsText))
 		self.colorCheckBox.SetValue(config.conf["documentFormatting"]["reportColor"])
 
@@ -3474,7 +3474,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		alignmentText = _("&Alignment")
+		alignmentText = _("Align&ment")
 		self.alignmentCheckBox = pageAndSpaceGroup.addItem(wx.CheckBox(pageAndSpaceBox, label=alignmentText))
 		self.alignmentCheckBox.SetValue(config.conf["documentFormatting"]["reportAlignment"])
 
@@ -3572,7 +3572,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		self.articlesCheckBox = elementsGroup.addItem(wx.CheckBox(elementsGroupBox, label=_("Arti&cles")))
+		self.articlesCheckBox = elementsGroup.addItem(wx.CheckBox(elementsGroupBox, label=_("Art&icles")))
 		self.articlesCheckBox.SetValue(config.conf["documentFormatting"]["reportArticles"])
 
 		# Translators: This is the label for a checkbox in the
@@ -3589,7 +3589,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		self.clickableCheckBox = elementsGroup.addItem(wx.CheckBox(elementsGroupBox, label=_("&Clickable")))
+		self.clickableCheckBox = elementsGroup.addItem(wx.CheckBox(elementsGroupBox, label=_("Clicka&ble")))
 		self.clickableCheckBox.Value = config.conf["documentFormatting"]["reportClickable"]
 
 		# Translators: This is the label for a checkbox in the
@@ -3935,7 +3935,7 @@ class AddonStorePanel(SettingsPanel):
 
 		self.defaultUpdateChannelComboBox = sHelper.addLabeledControl(
 			# Translators: This is the label for the default update channel combo box in the Add-on Store Settings dialog.
-			_("Default update &channel:"),
+			_("Default update c&hannel:"),
 			wx.Choice,
 			# The default update channel for a specific add-on (UpdateChannel.DEFAULT) refers to this channel,
 			# so it should be skipped.
@@ -4085,7 +4085,7 @@ class RemoteSettingsPanel(SettingsPanel):
 			wx.CheckBox(
 				self.remoteSettingsGroupBox,
 				# Translators: A checkbox in Remote Access settings to set whether NVDA should automatically connect to a control server on startup.
-				label=pgettext("remote", "Automatically &connect after NVDA starts"),
+				label=pgettext("remote", "Automatically connec&t after NVDA starts"),
 			),
 		)
 		self.autoconnect.Bind(wx.EVT_CHECKBOX, self._onAutoconnect)
@@ -4568,7 +4568,7 @@ class AdvancedPanelControls(
 			"advanced.uiaWithChromium",
 			# Translators: Label for the Use UIA with Chromium combobox, in the Advanced settings panel.
 			# Note the '\n' is used to split this long label approximately in half.
-			"Use UIA with Microsoft Edge and other \n&Chromium based browsers when available:",
+			"Use UIA with Microsoft Edge and other \nChromium based &browsers when available:",
 		)
 		chromiumChoices = (
 			# Translators: Label for the default value of the Use UIA with Chromium combobox,
@@ -5761,7 +5761,7 @@ class BrailleSettingsSubPanel(AutoSettingsMixin, SettingsPanel):
 			wx.CheckBox(
 				self,
 				# Translators: The label for a checkbox in the Braille settings panel.
-				label=_("Use &Chinese word segmentation"),
+				label=_("Use C&hinese word segmentation"),
 			),
 		)
 		self.bindHelpEvent(

@@ -300,7 +300,7 @@ class HighlightWindow(CustomWindow):
 _contextOptionLabelsWithAccelerators = {
 	# Translators: shown for a highlighter setting that toggles
 	# highlighting the system focus.
-	Context.FOCUS: _("Highlight system fo&cus"),
+	Context.FOCUS: _("Highlight system foc&us"),
 	# Translators: shown for a highlighter setting that toggles
 	# highlighting the browse mode cursor.
 	Context.BROWSEMODE: _("Highlight browse &mode cursor"),
