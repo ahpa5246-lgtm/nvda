@@ -7,7 +7,6 @@ import unittest
 from unittest.mock import Mock
 
 import wx
-
 from gui.settingsDialogs import MultiCategorySettingsDialog
 
 
