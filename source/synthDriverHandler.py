@@ -143,7 +143,7 @@ class SynthDriver(driverHandler.Driver):
 		return DriverSetting(
 			"variant",
 			# Translators: Label for a setting in voice settings dialog.
-			_("V&ariant"),
+			_("Varia&nt"),
 			availableInSettingsRing=True,
 			# Translators: Label for a setting in synth settings ring.
 			displayName=pgettext("synth setting", "Variant"),

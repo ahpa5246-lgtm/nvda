@@ -2060,7 +2060,8 @@ Some settings can also be changed using shortcut keys, which are listed where re
 NVDA provides many configuration parameters that can be changed using the settings dialog.
 To make it easier to find the kind of settings you want to change, the dialog displays a list of configuration categories to choose from.
 When you select a category, all of the settings related to it will be shown in the dialog.
-To move between categories, use `tab` or `shift+tab` to reach the list of categories, and then use the up and down arrow keys to navigate the list.
+Press `f6` to switch focus between the list of categories and the current settings panel.
+To move between categories, use `f6`, `tab` or `shift+tab` to reach the list of categories, and then use the up and down arrow keys to navigate the list.
 From anywhere in the dialog, you may also move forward one category by pressing `ctrl+tab`, or back one category by pressing `shift+ctrl+tab`.
 
 Once you change one or more settings, the settings can be applied using the apply button, in which case the dialog will stay open, allowing you to change more settings or choose another category.

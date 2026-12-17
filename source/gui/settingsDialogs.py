@@ -578,7 +578,7 @@ class MultiCategorySettingsDialog(SettingsDialog):
 		sHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
 
 		# Translators: The label for the list of categories in a multi category settings dialog.
-		categoriesLabelText = _("&Categories:")
+		categoriesLabelText = _("Categories:")
 		categoriesLabel = wx.StaticText(self, label=categoriesLabelText)
 
 		# since the categories list and the container both expand in height, the y
@@ -699,8 +699,8 @@ class MultiCategorySettingsDialog(SettingsDialog):
 			# then set the focus to the listCtrl. This is a good starting point for a "fresh state"
 			self.catListCtrl.SetFocus()
 
-	def onCharHook(self, evt):
-		"""Listens for keyboard input and switches panels for control+tab"""
+	def onCharHook(self, evt: wx.KeyEvent) -> None:
+		"""Switch categories with control+tab and switch focus between the list and settings with F6."""
 		if not self.catListCtrl:
 			# Dialog has not yet been constructed.
 			# Allow another handler to take the event, and return early.
@@ -708,7 +708,12 @@ class MultiCategorySettingsDialog(SettingsDialog):
 			return
 		key = evt.GetKeyCode()
 		listHadFocus = self.catListCtrl.HasFocus()
-		if evt.ControlDown() and key == wx.WXK_TAB:
+		if key == wx.WXK_F6 and evt.GetModifiers() == wx.MOD_NONE:
+			if listHadFocus and self.currentCategory:
+				self.currentCategory.SetFocus()
+			else:
+				self.catListCtrl.SetFocus()
+		elif evt.ControlDown() and key == wx.WXK_TAB:
 			# Focus the categories list. If we don't, the panel won't hide correctly
 			if not listHadFocus:
 				self.catListCtrl.SetFocus()
@@ -871,7 +876,7 @@ class GeneralSettingsPanel(SettingsPanel):
 		# Translators: The label for a setting in general settings to allow NVDA to start after logging onto
 		# Windows (if checked, NVDA will start automatically after logging into Windows; if not, user must
 		# start NVDA by pressing the shortcut key (CTRL+Alt+N by default).
-		self.startAfterLogonCheckBox = wx.CheckBox(self, label=_("St&art NVDA after I sign in"))
+		self.startAfterLogonCheckBox = wx.CheckBox(self, label=_("Start NVDA after I si&gn in"))
 		self.startAfterLogonCheckBox.SetValue(config.getStartAfterLogon())
 		# A failed read appears unchecked; only an explicit user action should request a change.
 		self._hasStartAfterLogonChanged: bool = False
@@ -1805,7 +1810,7 @@ class VoiceSettingsPanel(AutoSettingsMixin, SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# speech settings panel.
-		reportNormalizedForCharacterNavigationText = _("Report '&Normalized' when navigating by character")
+		reportNormalizedForCharacterNavigationText = _("Report 'Normalized' when navigating b&y character")
 		self.reportNormalizedForCharacterNavigationCheckBox = settingsSizerHelper.addItem(
 			wx.CheckBox(self, label=reportNormalizedForCharacterNavigationText),
 		)
@@ -2210,7 +2215,7 @@ class KeyboardSettingsPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# keyboard settings panel.
-		handleInjectedKeysText = _("Handle keys from other &applications")
+		handleInjectedKeysText = _("Handle keys from other a&pplications")
 		self.handleInjectedKeysCheckBox = sHelper.addItem(wx.CheckBox(self, label=handleInjectedKeysText))
 		self.bindHelpEvent("KeyboardSettingsHandleKeys", self.handleInjectedKeysCheckBox)
 		self.handleInjectedKeysCheckBox.SetValue(config.conf["keyboard"]["handleInjectedKeys"])
@@ -2330,7 +2335,7 @@ class MouseSettingsPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# mouse settings panel.
-		ignoreInjectedMouseInputText = _("Ignore mouse input from other &applications")
+		ignoreInjectedMouseInputText = _("Ignore mouse input from other app&lications")
 		self.ignoreInjectedMouseInputCheckBox = sHelper.addItem(
 			wx.CheckBox(self, label=ignoreInjectedMouseInputText),
 		)
@@ -2614,7 +2619,7 @@ class ObjectPresentationPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# object presentation settings panel.
-		autoSuggestionsLabelText = _("Play a sound when &auto-suggestions appear")
+		autoSuggestionsLabelText = _("Play a sound when a&uto-suggestions appear")
 		self.autoSuggestionSoundsCheckBox = sHelper.addItem(wx.CheckBox(self, label=autoSuggestionsLabelText))
 		self.bindHelpEvent(
 			"ObjectPresentationSuggestionSounds",
@@ -2702,7 +2707,7 @@ class BrowseModePanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# browse mode settings panel.
-		layoutTablesText = _("Include l&ayout tables")
+		layoutTablesText = _("Include la&yout tables")
 		self.layoutTablesCheckBox = sHelper.addItem(wx.CheckBox(self, label=layoutTablesText))
 		self.bindHelpEvent("BrowseModeSettingsIncludeLayoutTables", self.layoutTablesCheckBox)
 		self.layoutTablesCheckBox.SetValue(config.conf["documentFormatting"]["includeLayoutTables"])
@@ -3396,7 +3401,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		revisionsText = _("&Editor revisions")
+		revisionsText = _("Editor re&visions")
 		self.revisionsCheckBox = docInfoGroup.addItem(wx.CheckBox(docInfoBox, label=revisionsText))
 		self.revisionsCheckBox.SetValue(config.conf["documentFormatting"]["reportRevisions"])
 
@@ -3502,7 +3507,7 @@ class DocumentFormattingPanel(SettingsPanel):
 
 		# Translators: This is the label for a checkbox in the
 		# document formatting settings panel.
-		alignmentText = _("&Alignment")
+		alignmentText = _("Alignm&ent")
 		self.alignmentCheckBox = pageAndSpaceGroup.addItem(wx.CheckBox(pageAndSpaceBox, label=alignmentText))
 		self.alignmentCheckBox.SetValue(config.conf["documentFormatting"]["reportAlignment"])
 

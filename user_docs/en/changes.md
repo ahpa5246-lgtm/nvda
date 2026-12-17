@@ -29,6 +29,9 @@ The dialog is still shown when using the Find dialog (`NVDA+control+f`). (#7422,
 
 ### Bug Fixes
 
+* In NVDA Settings, `f6` now switches focus between the categories list and the current settings panel instead of `alt+c`.
+  In English, conflicting `alt+a` shortcuts have been changed so that `alt+a` applies settings reliably. (#18030, @ahpa5246-lgtm)
+
 * NVDA and add-on windows now restore correctly after pressing `windows+d` followed by `alt+tab`. (#21230, @cary-rowen)
 * When upgrading NVDA, old library directories whose contents were locked are now also queued for deletion on reboot, keeping the `lib` folder clean after restart. (#19778, @kefaslungu)
 * NVDA can now start in Windows PE when optional Windows APIs are unavailable.
